@@ -1,6 +1,3 @@
-Contribute
-----------
-
 MonoDevelop is always looking for contributors to help with development. If you have some time and want to help, there are instructions below.
 
 ### Reporting Bugs
