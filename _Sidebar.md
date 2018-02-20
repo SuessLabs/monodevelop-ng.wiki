@@ -7,3 +7,4 @@
 **Bulding and Running**
   * [Getting Started](https://github.com/mono/monodevelop/wiki/Getting-Started)
   * [Environment Variables](https://github.com/mono/monodevelop/wiki/Environment-Variables)
+  * [Building from Source](https://github.com/mono/monodevelop/wiki/Building-from-Source)
