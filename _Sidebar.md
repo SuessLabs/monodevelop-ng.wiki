@@ -1,0 +1,3 @@
+[Home](https://github.com/mono/monodevelop/wiki)
+* [Contribute](https://github.com/mono/monodevelop/wiki/Contribute)
+  * [Reporting Bugs](https://github.com/mono/monodevelop/wiki/Reporting-Bugs)
