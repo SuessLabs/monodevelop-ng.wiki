@@ -40,13 +40,6 @@ If set, all log messages will be appended to the specified file.
 
 This variable allows to change the level of details that are logged using the file logger.
 
--   **MONODEVELOP\_LOGGING\_PAD\_LEVEL**
-    -   Default value: UpToInfo
-    -   Possible Values
-        -   See MONODEVELOP\_CONSOLE\_LOG\_LEVEL
-
-This variable allows to change the level of details that are shown inside the "Internal Message Log" pad.
-
 ### Additional Debug Information
 
 -   **MONODEVELOP\_DISPATCH\_DEBUG**
