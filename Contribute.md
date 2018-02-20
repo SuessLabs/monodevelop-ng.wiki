@@ -2,7 +2,7 @@ MonoDevelop is always looking for contributors to help with development. If you 
 
 ### Reporting Bugs
 
-Filing bugs is a very easy way to help contribute to any project. See the [Reporting Bugs](/help/reporting-bugs/) guide for more info.
+Filing bugs is a very easy way to help contribute to any project. See the [Reporting Bugs](Reporting Bugs) guide for more info.
 
 ### Submitting Patches
 
