@@ -4,5 +4,6 @@
 
   * [Reporting Bugs](https://github.com/mono/monodevelop/wiki/Reporting-Bugs)
 
-**Bulding MonoDevelop**
+**Bulding and Running MonoDevelop**
   * [Getting Started](https://github.com/mono/monodevelop/wiki/Getting-Started)
+  * [Environment Variables](https://github.com/mono/monodevelop/wiki/Environment-Variables)
