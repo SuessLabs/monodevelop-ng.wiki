@@ -44,8 +44,6 @@ Public/protected API should be documented using XML doc comments, but keep them 
 
 It's recommended to follow the .NET Framework Design Guidelines. If you do not have the excellent and detailed [book](http://www.amazon.com/dp/0321545613), there is also a free [digest](http://blogs.msdn.com/b/kcwalina/archive/2008/04/09/fdgdigest.aspx) and a section on [MSDN](http://msdn.microsoft.com/en-us/library/ms229042.aspx). There are also some [docs](http://msdn.microsoft.com/en-us/library/czefa0ke(v=vs.71).aspx "http://msdn.microsoft.com/en-us/library/czefa0ke(v=vs.71).aspx") for .NET 1.1 that mostly remain applicable to newer versions of the framework.
 
-You should also follow our [Human Interface Guidelines](/developers/articles/human-interface-guidelines/) when designing windows and dialogs.
-
 ### A Note on Licensing
 
 All new code and modifications to existing code should be licensed under [MIT X11](http://www.opensource.org/licenses/mit-license.php). The MS-PL and Apache 2 licenses are acceptable for new libraries and new addins.
