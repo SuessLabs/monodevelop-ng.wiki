@@ -1,7 +1,3 @@
----
-title: The Project Model
----
-
 ## Introduction
 
 MonoDevelop 6.0 introduces a new Project Model. The Project Model is a model of classes that implement the functionality of loading, saving, building and doing all kind of operations on projects.
