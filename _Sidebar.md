@@ -14,3 +14,4 @@
 **MonoDevelop API**
 
 **MonoDevelop Design and Architecure**
+  * [[The Project Model]]
