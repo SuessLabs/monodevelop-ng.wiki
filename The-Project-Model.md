@@ -467,7 +467,7 @@ Objects in **Not Shared** state are still not thread safe for modifications, but
 
 By default (when instantiated), objects are in **Not Shared** state. The state can be switched to **Shared** by calling `SetShared()` on the object. There is no way to transition back. When an object switches to **Shared**, the `OnSetShared()` virtual method is called, both in the object and all its extensions.
 
-Project and solution loading is done in a background![](https://raw.githubusercontent.com/mono/md-website/gh-pages/developers/articles/the-project-model-images/model.png) thread, so they are in **Not Shared** state during all loading process. Once they are fully loaded, they are switched to **Shared** state.
+Project and solution loading is done in a background thread, so they are in **Not Shared** state during all loading process. Once they are fully loaded, they are switched to **Shared** state.
 
 ### Async methods
 
