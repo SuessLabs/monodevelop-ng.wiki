@@ -33,10 +33,10 @@ Here are some classes you can use:
 
 Type | Description
 ------------------------------|---------------------------
- *MonoDevelop.Core*.**Runtime.SystemAssemblyService** | Provides methods for getting installed frameworks and runtimes.
-*MonoDevelop.Core.Assemblies*.**TargetRuntime**  | Information about a runtime. Provides methods for getting installed packages and assemblies
-*MonoDevelop.Core.Assemblies*.**TargetFramework** | Information about a framework
-*MonoDevelop.Core.Assemblies*.**SystemAssembly** | Information about an assembly, including name, version and location.
+<sub>MonoDevelop.Core</sub><br>**Runtime.SystemAssemblyService** | Provides methods for getting installed frameworks and runtimes.
+<sub>MonoDevelop.Core.Assemblies</sub><br>**TargetRuntime**  | Information about a runtime. Provides methods for getting installed packages and assemblies
+<sub>MonoDevelop.Core.Assemblies</sub><br>**TargetFramework** | Information about a framework
+<sub>MonoDevelop.Core.Assemblies</sub><br>**SystemAssembly** | Information about an assembly, including name, version and location.
 
 ### Localization
 
@@ -46,21 +46,21 @@ The class `MonoDevelop.Core.GettextCatalog` can be used to get translated string
 
 Type | Description
 -----|------------
-*MonoDevelop.Core*.**GettextCatalog** | This class can be used to get translated strings in the main IDE solution.
-*Mono.Addins*.**AddinManager.CurrentLocalizer** | To be used in add-ins to get translated strings.
+<sub>MonoDevelop.Core</sub><br>**GettextCatalog** | This class can be used to get translated strings in the main IDE solution.
+<sub>Mono.Addins</sub><br>**AddinManager.CurrentLocalizer** | To be used in add-ins to get translated strings.
 
 ### Logging
 
 Type | Description
 -----|------------
-*MonoDevelop.Core*.**LoggingService** | This class provides methods for logging debug, information, warning and error messages. Those messages are written to the console from which MD started and also to an internal log shown in the Message Log pad (View/Other Windows/Message Log).
+<sub>MonoDevelop.Core</sub><br>**LoggingService** | This class provides methods for logging debug, information, warning and error messages. Those messages are written to the console from which MD started and also to an internal log shown in the Message Log pad (View/Other Windows/Message Log).
 
 ### Global Configuration Properties
 
 Type | Description
 -----|------------
-*MonoDevelop.Core*.**PropertyService** | This class can be used to store global configuration properties. Add-ins can use it to store custom configuration information (although that information won't be removed if the add-in is uninstalled). The PropertyService class also has a **ConfigPath** property for getting the path where all configuration information is stored, so add-ins can also store create configuration files there.
-*MonoDevelop.Core*.**Properties** | Allows creating nested groups of properties.
+<sub>MonoDevelop.Core</sub><br>**PropertyService** | This class can be used to store global configuration properties. Add-ins can use it to store custom configuration information (although that information won't be removed if the add-in is uninstalled). The PropertyService class also has a **ConfigPath** property for getting the path where all configuration information is stored, so add-ins can also store create configuration files there.
+<sub>MonoDevelop.Core</sub><br>**Properties** | Allows creating nested groups of properties.
 
 ### Parsing Strings with Tags
 
@@ -102,8 +102,8 @@ The `CreateExternalProcessObject` method can be used to create an object which r
 
 Type | Description
 -----|------------
-*MonoDevelop.Core*.**FileService** | Provides methods for managing files and directories. It is important to notice that file operations done through this class are monitorized by the IDE and by add-ins. FileService has several events which are fired when files are modified, moved, deleted, etc. So for example, if you need to delete a file, you have to do it through FileService if you want the IDE to react to the deletion (e.g. the IDE would automaticaly close the file if it is opened).
-*MonoDevelop.Core*.**FilePath** | This struct represents a file or directory path. All API using paths must use this class, because it takes into account file system particularities of the running platform. For example, path comparisons on windows will be case insensitive.
+<sub>MonoDevelop.Core</sub><br>**FileService** | Provides methods for managing files and directories. It is important to notice that file operations done through this class are monitorized by the IDE and by add-ins. FileService has several events which are fired when files are modified, moved, deleted, etc. So for example, if you need to delete a file, you have to do it through FileService if you want the IDE to react to the deletion (e.g. the IDE would automaticaly close the file if it is opened).
+<sub>MonoDevelop.Core</sub><br>**FilePath** | This struct represents a file or directory path. All API using paths must use this class, because it takes into account file system particularities of the running platform. For example, path comparisons on windows will be case insensitive.
 
 ### Working with Text Files
 
@@ -111,9 +111,9 @@ The `MonoDevelop.Projects.Text` namespace has several classes which help working
 
 Type | Description
 -----|------------
-*MonoDevelop.Projects.Text*.**TextFile** | This class can be used to load/save a text file using a specific encoding or automatically detecting it, and provides methods for accessing the content, such as for example file/column to offset conversion.
-*MonoDevelop.Projects.Text*.**TextFileReader** | A text reader with the same encoding detection that the TextFile class supports.
-*MonoDevelop.Projects.Text*.**TextFormatter** | This class can be used to format a block of text with some provided formatting options. It could be used for example to generate a text of file using a tab sice of 4 and limiting lines to 80 columns. The formatting can take care of converting tabs to spaces and wrapping long lines.
+<sub>MonoDevelop.Projects.Text</sub><br>**TextFile** | This class can be used to load/save a text file using a specific encoding or automatically detecting it, and provides methods for accessing the content, such as for example file/column to offset conversion.
+<sub>MonoDevelop.Projects.Text</sub><br>**TextFileReader** | A text reader with the same encoding detection that the TextFile class supports.
+<sub>MonoDevelop.Projects.Text</sub><br>**TextFormatter** | This class can be used to format a block of text with some provided formatting options. It could be used for example to generate a text of file using a tab sice of 4 and limiting lines to 80 columns. The formatting can take care of converting tabs to spaces and wrapping long lines.
 
 ### Progress Monitoring and Asynchronous Operations
 
@@ -125,18 +125,26 @@ The `MonoDevelop.Core.ProgressMonitoring` and `MonoDevelop.Core.Gui.ProgressMoni
 
 Type | Description
 -----|------------
-
-*MonoDevelop.Core.ProgressMonitoring*.**NullProgressMonitor | This is the most basic implementation of a progress monitor. It doesn't report progress anywere, although it is fully functional. For example, you can get an IAsyncOperation object from the AsyncOperation property you can use to cancel the operation.
-This class can be also used as a base class for more complex progress monitors.
-*MonoDevelop.Core.ProgressMonitoring*.**SimpleProgressMonitor** | A simple progress monitor which keeps track of progress in a ProgressTracker object, acessible through a protected property. It is useful as a base class for implementing progress monitors.
-*MonoDevelop.Core.ProgressMonitoring*.**ConsoleProgressMonitor** | A progress monitor which logs output to the standard output.
-*MonoDevelop.Core.ProgressMonitoring*.**SynchronizedProgressMonitor** | A progress monitor that wraps another progress monitor and makes it thread safe.
-*MonoDevelop.Core.ProgressMonitoring*.**AggregatedProgressMonitor** | This class can be used to aggregate several progress monitor in a single one. For example, you can use it to show the progress in several monitors at the same time, such as a log window and the status bar. You would create an AggregatedProgressMonitor instance, and then you would register the other monitors on it. Then you would provide the aggregated monitor to the method running the operation.
-*MonoDevelop.Core.ProgressMonitoring*.**AsyncOperation | An implementation of IAsyncOperation. You can use it when implementing your own progress monitor.
-*MonoDevelop.Core.ProgressMonitoring*.**LogTextWriter** | This TextWriter subclass allow chaining several text writers. All text written to the writter will be replicated to all chained writters.
-*MonoDevelop.Core.ProgressMonitoring*.**AggregatedOperationMonitor** | This class can be used to synchronize asynchronous operations. For example, when implementing a method which takes an IProgressMonitor as parameter and which needs to internally execute an asynchronous operation and wait for it to complete. You would do something like this:</p>
-<p><code>public void DoLongLastingOperation (IProgressMonitor monitor) {     // ...     AggregatedOperationMonitor om = new AggregatedOperationMonitor (monitor);     IAsyncOperation aop = StartSomeAsyncOperation ();     om.AddOperation (aop);     om.WaitForCompleted ();     om.Dispose ();     // .... }</code></p>
-<p>In this example, DoLongLastingOperation needs to internally execute an async operation. The AggregatedOperationMonitor object wraps the progress monitor of the method, and will propagate cancel requests to the child async operations.</p></td>
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**NullProgressMonitor** | This is the most basic implementation of a progress monitor. It doesn't report progress anywere, although it is fully functional. For example, you can get an IAsyncOperation object from the AsyncOperation property you can use to cancel the operation. This class can be also used as a base class for more complex progress monitors.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**SimpleProgressMonitor** | A simple progress monitor which keeps track of progress in a ProgressTracker object, acessible through a protected property. It is useful as a base class for implementing progress monitors.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**ConsoleProgressMonitor** | A progress monitor which logs output to the standard output.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**SynchronizedProgressMonitor** | A progress monitor that wraps another progress monitor and makes it thread safe.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**AggregatedProgressMonitor** | This class can be used to aggregate several progress monitor in a single one. For example, you can use it to show the progress in several monitors at the same time, such as a log window and the status bar. You would create an AggregatedProgressMonitor instance, and then you would register the other monitors on it. Then you would provide the aggregated monitor to the method running the operation.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**AsyncOperation | An implementation of IAsyncOperation. You can use it when implementing your own progress monitor.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**LogTextWriter** | This TextWriter subclass allow chaining several text writers. All text written to the writter will be replicated to all chained writters.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**AggregatedOperationMonitor** | This class can be used to synchronize asynchronous operations. For example, when implementing a method which takes an IProgressMonitor as parameter and which needs to internally execute an asynchronous operation and wait for it to complete. You would do something like this:  
+``` csharp
+public void DoLongLastingOperation (IProgressMonitor monitor) {
+     // ...
+     AggregatedOperationMonitor om = new AggregatedOperationMonitor (monitor);
+     IAsyncOperation aop = StartSomeAsyncOperation ();
+     om.AddOperation (aop);
+     om.WaitForCompleted ();
+     om.Dispose ();
+     // .... 
+}
+```
+In this example, DoLongLastingOperation needs to internally execute an async operation. The AggregatedOperationMonitor object wraps the progress monitor of the method, and will propagate cancel requests to the child async operations.
 
 ### General Purpose Data Serializer
 
