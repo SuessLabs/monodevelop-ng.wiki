@@ -438,12 +438,13 @@ The `MonoDevelop.Ide.Gui.IdeApp.ProjectOperations` object provides several metho
 
 The most important operations you can do with this object are:
 
-|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| **Build ()**          | Builds a project, solution or file. Progress is shown in the status bar. Output is written in the Build Output pad.                      |
-| **Execute ()**        | Executes a project, solution or file. The output of the process is shown in an Output pad if the Use External Console option is not set. |
-| **ShowOptions ()**    | Shows the options dialog for a given project or solution.                                                                                |
-| **Save ()**           | Saves a project or solution. Progess is shown in the status bar. Errors and warnings are shown in a dialog.                              |
-| **AddSolutioItem ()** | Shows the Add Project dialog, so the user can select a project type. Then creates the project and adds it to the solution.               |
+Member | Description
+-----|------------
+**Build ()** | Builds a project, solution or file. Progress is shown in the status bar. Output is written in the Build Output pad.
+**Execute ()** | Executes a project, solution or file. The output of the process is shown in an Output pad if the Use External Console option is not set.
+**ShowOptions ()** | Shows the options dialog for a given project or solution.
+**Save ()** | Saves a project or solution. Progess is shown in the status bar. Errors and warnings are shown in a dialog.
+**AddSolutioItem ()** | Shows the Add Project dialog, so the user can select a project type. Then creates the project and adds it to the solution.
 
 Some of those operations (such as Build) are asynchronous. All asynchronous operation return an `IAsyncOperation` object that can be used to control the operation. It can be used for example to cancel it or to wait until it is complete.
 
@@ -451,21 +452,23 @@ Some of those operations (such as Build) are asynchronous. All asynchronous ope
 
 If you need to perform a long operation in the background, the IDE offers several stock progress monitors you can use to show feedback to the user. Those progress monitors are provided by the `MonoDevelop.Ide.Gui.IdeApp.Workbench.ProgressMonitors` object. You can use the following methods to create new monitors:
 
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **GetBuildProgressMonitor ()**      | Creates a monitor for build operations. Progress is shown in the status bar. Output is written in the Build Output pad.                                |
-| **GetRunProgressMonitor ()**        | Creates a monitor for execution operations. Output is written in the Application Output pad.                                                           |
-| **GetOutputProgressMonitor ()**     | Creates a monitor which writes the output in an Output pad.                                                                                            |
-| **GetLoadProgressMonitor ()**       | Creates a monitor for load operations. Progress is shown in the status bar. Errors and warnings are shown in a dialog when the operation is completed. |
-| **GetSaveProgressMonitor ()**       | Creates a monitor for save operations. Progress is shown in the status bar. Errors and warnings are shown in a dialog when the operation is completed. |
-| **GetSearchProgressMonitor ()**     | Creates a monitor for search operations. Progress and results of the search are shown in a Search Results pad. It supports multiple search instances.  |
-| **GetStatusProgressMonitor ()**     | Creates a monitor which shows progress in the status bar.                                                                                               |
-| **GetBackgroundProgressMonitor ()** | Creates a monitor which shows an icon in the status bar. The tooltip of the icon is the current task description.                                       |
+Member | Description
+-----|------------
+**GetBuildProgressMonitor ()**      | Creates a monitor for build operations. Progress is shown in the status bar. Output is written in the Build Output pad.
+**GetRunProgressMonitor ()**        | Creates a monitor for execution operations. Output is written in the Application Output pad.
+**GetOutputProgressMonitor ()**     | Creates a monitor which writes the output in an Output pad.
+**GetLoadProgressMonitor ()**       | Creates a monitor for load operations. Progress is shown in the status bar. Errors and warnings are shown in a dialog when the operation is completed.
+**GetSaveProgressMonitor ()**       | Creates a monitor for save operations. Progress is shown in the status bar. Errors and warnings are shown in a dialog when the operation is completed.
+**GetSearchProgressMonitor ()**     | Creates a monitor for search operations. Progress and results of the search are shown in a Search Results pad. It supports multiple search instances.
+**GetStatusProgressMonitor ()**     | Creates a monitor which shows progress in the status bar.
+**GetBackgroundProgressMonitor ()** | Creates a monitor which shows an icon in the status bar. The tooltip of the icon is the current task description.
 
 There are also other classes which can be used to show progress in a dialog:
 
-|-----------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
-<sub>MonoDevelop.Core.Gui.ProgressMonitoring</sub><br>**MessageDialogProgressMonitor**   | Shows the progress in a dialog which has a progress bar and an optional expandable output view. |
-<sub>MonoDevelop.Core.Gui.ProgressMonitoring</sub><br>**MultiTaskDialogProgressMonitor** | Shows the progress in a dialog which has a list of progress bars, one for each top-level task.  |
+Type | Description
+-----|------------
+<sub>MonoDevelop.Core.Gui.ProgressMonitoring</sub><br>**MessageDialogProgressMonitor** | Shows the progress in a dialog which has a progress bar and an optional expandable output view.
+<sub>MonoDevelop.Core.Gui.ProgressMonitoring</sub><br>**MultiTaskDialogProgressMonitor** | Shows the progress in a dialog which has a list of progress bars, one for each top-level task.
 
 ### IDE Preferences
 
