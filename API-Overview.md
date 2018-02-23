@@ -154,9 +154,10 @@ See [Using The Data Serializer](/developers/articles/using-the-data-serializer/)
 
 ### Integration with the Desktop
 
-|----------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui*</span> **DesktopService**     | This class can be used to query some platform-specific information such as mime type data and installed applications. |
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui*</span> **DesktopApplication** | Provides information about an installed                                                                               |
+Type | Description
+-----|------------
+<sub>MonoDevelop.Core.Gui</sub><br>**DesktopService**     | This class can be used to query some platform-specific information such as mime type data and installed applications. |
+<sub>MonoDevelop.Core.Gui</sub><br>**DesktopApplication** | Provides information about an installed                                                                               |
 
 Core GUI Services
 -----------------
@@ -165,9 +166,10 @@ Core GUI Services
 
 The class `MonoDevelop.Core.Gui.ImageService` provides several methods for managing images and stock icons:
 
-|-----------------------------------------------------------|-------------------------------------------------------------|
-| **GetPixbuf ()**, **GetColourBlock ()**, **GetImage ()**  | Get a Gdk.Pixbuf or Gtk.Image from an icon name and size    |
-| **GetStockId ()**, **GetStockIdFromResource ()**          | Get an icon name for a file or resource containing an image |
+Type | Description
+-----|------------
+**GetPixbuf ()**, **GetColourBlock ()**, **GetImage ()** | Get a Gdk.Pixbuf or Gtk.Image from an icon name and size
+**GetStockId ()**, **GetStockIdFromResource ()** | Get an icon name for a file or resource containing an image
 
 ### Displaying Alerts and other Message Dialogs
 
@@ -177,23 +179,25 @@ The class `MonoDevelop.Core.Gui.MessageService` provides methods for showing ale
 
 Here are some of the most useful methods:
 
-|------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **ShowException ()**   | Shows an error message with detailed information about an exception (this information is hidden by default, but it can be made visible by the user). |
-| **ShowError ()**       | Shows an error message.                                                                                                                              |
-| **ShowWarning ()**     | Shows a warning message.                                                                                                                             |
-| **Confirm ()**         | Shows a confirmation message to the user. The message dialog will have two buttons: Cancel and an AlertButton provided by the caller.                |
-| **AskQuestion ()**     | Shows a message dialog asking a question to the user, and offers a set of AlertButtons the user can click on to answer.                              |
-| **GetTextResponse ()** | Presents a question and an entry to the user.                                                                                                        |
+Type | Description
+-----|------------
+**ShowException ()**   | Shows an error message with detailed information about an exception (this information is hidden by default, but it can be made visible by the user).
+**ShowError ()**       | Shows an error message.
+**ShowWarning ()**     | Shows a warning message.
+**Confirm ()**         | Shows a confirmation message to the user. The message dialog will have two buttons: Cancel and an AlertButton provided by the caller.                |
+**AskQuestion ()**     | Shows a message dialog asking a question to the user, and offers a set of AlertButtons the user can click on to answer.                              |
+**GetTextResponse ()** | Presents a question and an entry to the user.
 
 Some of those methods take a `MonoDevelop.Core.Gui.AlertButton` as parameter. There are several pre-defined alert buttons, such as `AlertButton.Ok`, `AlertButton.Close`, `AlertButton.Cancel`, etc (all defined as static members of `AlertButton`). You can also create your own AlertButton instances with custom icons and response codes.
 
 The arguments for the `Confirm` and `AskQuestion` methods can also be provided using objects of type `ConfirmationMessage` and `QuestionMessage` respectively. Using those objects it is possible to specify the same arguments available in the other overloads, but they allow specifying additional options:
 
-|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **AllowApplyToAll**   | When set, the message dialog will show a checkbox with the message "Apply to all". If the user activates it, subsequent calls to Confirm or AskQuestion will automatically return the value selected when the option was activated. |
-| **AddOption ()**      | Adds an additional option to the dialog, which is shown as a checkbox.                                                                                                                                                              |
-| **GetOptionValue ()** | Returns the value of an option.                                                                                                                                                                                                     |
-| **SetOptionValue ()** | Sets the value of an option.                                                                                                                                                                                                        |
+Type | Description
+-----|------------
+**AllowApplyToAll**   | When set, the message dialog will show a checkbox with the message "Apply to all". If the user activates it, subsequent calls to Confirm or AskQuestion will automatically return the value selected when the option was activated.
+**AddOption ()**      | Adds an additional option to the dialog, which is shown as a checkbox.|
+**GetOptionValue ()** | Returns the value of an option.
+**SetOptionValue ()** | Sets the value of an option.
 
 Here is an example:
 
@@ -222,23 +226,25 @@ public static void DeleteFiles (string[] files)
 
 There are also a couple of dialogs which can be used to display messages:
 
-|------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui.Dialogs*</span> **ErrorDialog**        | A generic error dialog.                                                                                                                                                |
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui.Dialogs*</span> **MultiMessageDialog** | A dialog which allows displaying a set of messages (errors or warnings). It can be used for to show a list of errors and warnings reported through a progress monitor. |
+Type | Description
+-----|------------
+<sub>MonoDevelop.Core.Gui.Dialogs</sub><br>**ErrorDialog**        | A generic error dialog.
+<sub>MonoDevelop.Core.Gui.Dialogs</sub><br>**MultiMessageDialog** | A dialog which allows displaying a set of messages (errors or warnings). It can be used for to show a list of errors and warnings reported through a progress monitor.
 
 ### Common Widgets and Dialogs
 
 MonoDevelop implements several widgets which can be reused by add-ins:
 
-|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| <span style="font-size: smaller;">*MonoDevelop.Components*</span> **FileEntry**                  | An entry with a button which allows selecting a file.                                                                         |
-| <span style="font-size: smaller;">*MonoDevelop.Components*</span> **FolderEntry**                | An entry with a button which allows selecting a folder                                                                        |
-| <span style="font-size: smaller;">*MonoDevelop.Components*</span> **ListView**                   | A simple list view which shows an icon and a label for every item.                                                            |
-| <span style="font-size: smaller;">*MonoDevelop.Components*</span> **TooltipWindow**              | Abstract class which implements most of the functionality required for displaying custom tooltip windows.                     |
-| <span style="font-size: smaller;">*MonoDevelop.Components*</span> **DataGrid**                   | A simple data grid (used for example to display database query results).                                                      |
-| <span style="font-size: smaller;">*MonoDevelop.Components.Chart*</span> **BasicChart**           | A simple chart.                                                                                                               |
-| <span style="font-size: smaller;">*MonoDevelop.Components.PropertyGrid*</span> **PropertyGrid**  | A property grid which can automatically show and allows editing the properties of an object (based on System.ComponentModel). |
-| <span style="font-size: smaller;">*MonoDevelop.Ide.Gui.Components*</span> **ExtensibleTreeView** | A tree view whose behavior can be customized and extended by add-ins.                                                         |
+Type | Description
+-----|------------
+<sub>MonoDevelop.Component</sub><br>**FileEntry**                  | An entry with a button which allows selecting a file.
+<sub>MonoDevelop.Components</sub><br>**FolderEntry**                | An entry with a button which allows selecting a folder
+<sub>MonoDevelop.Components</sub><br>**ListView**                   | A simple list view which shows an icon and a label for every item.
+<sub>MonoDevelop.Components</sub><br>**TooltipWindow**              | Abstract class which implements most of the functionality required for displaying custom tooltip windows.
+<sub>MonoDevelop.Components</sub><br>**DataGrid**                   | A simple data grid (used for example to display database query results).
+<sub>MonoDevelop.Components.Chart</sub><br>**BasicChart**           | A simple chart.
+<sub>MonoDevelop.Components.PropertyGrid</sub><br>**PropertyGrid**  | A property grid which can automatically show and allows editing the properties of an object (based on System.ComponentModel).
+<sub>MonoDevelop.Ide.Gui.Components*</span> **ExtensibleTreeView** | A tree view whose behavior can be customized and extended by add-ins.
 
 Project Model Services
 ----------------------
@@ -296,20 +302,23 @@ The `Projects` layer implements the project object model. It provides methods fo
 
 ### Querying information about types
 
-|----------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui*</span> **DesktopService**     | This class can be used to query some platform-specific information such as mime type data and installed applications. |
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui*</span> **DesktopApplication** | Provides information about an installed                                                                               |
+Type | Description
+-----|------------
+<sub>MonoDevelop.Core.Gui</sub><br>**DesktopService**     | This class can be used to query some platform-specific information such as mime type data and installed applications.
+<sub>MonoDevelop.Core.Gui</sub><br>**DesktopApplication** | Provides information about an installed
 
 ### Management of Project and Solution Policies
 
-|--------------------------------------------------------------------------------------------------|-----|
-| <span style="font-size: smaller;">*MonoDevelop.Projects.Dom.Parser*</span> **ProjectDomService** |     |
-| <span style="font-size: smaller;">*MonoDevelop.Projects.Dom.Parser*</span> **ProjectDom**        |     |
+Type | Description
+-----|------------
+<sub>MonoDevelop.Projects.Dom.Parser</sub><br>**ProjectDomService** |  
+<sub>MonoDevelop.Projects.Dom.Parser</sub><br>**ProjectDom**        | 
 
 ### Language Bindings
 
-|--------------------------------------------------------------------------------------------|-----|
-| <span style="font-size: smaller;">*MonoDevelop.Projects*</span> **LanguageBindingService** |     |
+Type | Description
+-----|------------
+<sub>MonoDevelop.Projects</sub><br>**LanguageBindingService** | 
 
 IDE Services
 ------------
@@ -322,16 +331,17 @@ The obect `MonoDevelop.Ide.Gui.IdeApp.Workbench` provides all you need to show a
 
 The obect `MonoDevelop.Ide.Gui.IdeApp.Workbench` provides several operations for working with documents:
 
-|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Documents**            | This property returns a list of all documents (files) opened in the IDE.                                                                                                                        |
-| **ActiveDocument**       | Returns the document that has the keyboard focus.                                                                                                                                               |
-| **GetDocument ()**       | Returns the document for the given file name.                                                                                                                                                   |
-| **SaveAll ()**           | Saves all documents.                                                                                                                                                                            |
-| **CloseAllDocuments ()** | Closes all documents.                                                                                                                                                                           |
-| **GetFileViewers ()**    | Given a file name, returns a set of FileViewer objects which can be used to open the file.                                                                                                      |
-| **OpenDocument ()**      | Opens a document. It has several overloads, which allow opening a document from a file, or using a specific view implementation. If the file is already opened, the document will be activated. |
-| **NewDocument ()**       | Creates a new unsaved document.                                                                                                                                                                 |
-| **GetFileViewers ()**    | Returns a list of FileViewer objects you can use to open a given file.                                                                                                                          |
+Member | Description
+-----|------------
+**Documents**            | This property returns a list of all documents (files) opened in the IDE.
+**ActiveDocument**       | Returns the document that has the keyboard focus.
+**GetDocument ()**       | Returns the document for the given file name.
+**SaveAll ()**           | Saves all documents.
+**CloseAllDocuments ()** | Closes all documents.
+**GetFileViewers ()**    | Given a file name, returns a set of FileViewer objects which can be used to open the file.
+**OpenDocument ()**      | Opens a document. It has several overloads, which allow opening a document from a file, or using a specific view implementation. If the file is already opened, the document will be activated.
+**NewDocument ()**       | Creates a new unsaved document.
+**GetFileViewers ()**    | Returns a list of FileViewer objects you can use to open a given file.
 
 #### Accessing the Content and Controlling Opened Documents
 
@@ -339,37 +349,40 @@ To access the content of a document you need to get a `MonoDevelop.Ide.Gui.Docum
 
 Here are some of the most useful methods and properties of the Document class:
 
-|-----------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| **Name**              | Display name of the document                                                                                                    |
-| **FileName**          | Name of the file that the document represents.                                                                                  |
-| **IsFile**            | Returns true if the document is a file (for example, the welcome page is a document, but it doesn't represent a file).          |
-| **IsDirty**           | Gets or sets the modified flag of the document                                                                                  |
-| **Project**           | Project to which the file is bound (can be null).                                                                               |
-| **TextEditor**        | If the document is a text editor, returns an object which can be used to manipulate the content of the editor (null otherwise). |
-| **GetContent (Type)** | Given an interface type, it returns an implementation of that interface, provided by the view showing the document.             |
-| **Select ()**         | Brings the document to the front and gives it the focus.                                                                        |
-| **Save ()**           | Saves the document, asking for the file name if not set.                                                                        |
+Member | Description
+-----|------------
+**Name**              | Display name of the document
+**FileName**          | Name of the file that the document represents.
+**IsFile**            | Returns true if the document is a file (for example, the welcome page is a document, but it doesn't represent a file).
+**IsDirty**           | Gets or sets the modified flag of the document
+**Project**           | Project to which the file is bound (can be null).
+**TextEditor**        | If the document is a text editor, returns an object which can be used to manipulate the content of the editor (null otherwise).
+**GetContent (Type)** | Given an interface type, it returns an implementation of that interface, provided by the view showing the document.
+**Select ()**         | Brings the document to the front and gives it the focus.
+**Save ()**           | Saves the document, asking for the file name if not set.
 
 #### Managing Pads
 
 The `Workbench` object provides the following methods for managing pads:
 
-|--------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| **Pads**           | A collection of all pads (visible or not)                                                                                     |
-| **ShowPad ()**     | Registers a new pad and shows it in the main window.                                                                          |
-| **AddPad ()**      | Same as ShowPad, but it doesn't show the pad. The pad will be available in the View menu, but it won't be visible by default. |
-| **GetPad\<T\> ()** | Returns a pad which has an object of the given type as content.                                                               |
+Member | Description
+-----|------------
+**Pads**           | A collection of all pads (visible or not)
+**ShowPad ()**     | Registers a new pad and shows it in the main window.
+**AddPad ()**      | Same as ShowPad, but it doesn't show the pad. The pad will be available in the View menu, but it won't be visible by default.
+**GetPad\<T\> ()** | Returns a pad which has an object of the given type as content.
 
 #### The Status Bar
 
 The obect `MonoDevelop.Ide.Gui.IdeApp.Workbench.StatusBar` provides several operations for showing information in the status bar:
 
-|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **ShowMessage ()**    | Displays a message and an optional icon in the status bar.                                                                                                                                                                                                    |
-| **ShowError ()**      | Displays an error message in the status bar.                                                                                                                                                                                                                  |
-| **ShowWarning ()**    | Displays an warning message in the status bar.                                                                                                                                                                                                                |
-| **ShowStatusIcon ()** | Shows an icon at the right of the status bar. This method returns a StatusIcon object you can use to manage and get events from that icon. For example, you can set the tooltip, make it blink, or get an EventBox which will fire mouse events for the icon. |
-| **CreateContext ()**  | Creates a new status bar context (see below)                                                                                                                                                                                                                  |
+Member | Description
+-----|------------
+**ShowMessage ()**    | Displays a message and an optional icon in the status bar.
+**ShowError ()**      | Displays an error message in the status bar.
+**ShowWarning ()**    | Displays an warning message in the status bar.
+**ShowStatusIcon ()** | Shows an icon at the right of the status bar. This method returns a StatusIcon object you can use to manage and get events from that icon. For example, you can set the tooltip, make it blink, or get an EventBox which will fire mouse events for the icon.
+**CreateContext ()**  | Creates a new status bar context (see below)
 
 It is also possible to show a progress bar in the status bar by using a status bar progress monitor. You can get such monitor from `MonoDevelop.Ide.Gui.IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor ()`.
 
@@ -398,22 +411,24 @@ using (ctx) {
 
 The following methods are defined in the `MonoDevelop.Ide.Gui.IdeApp.Workbench` object.
 
-|-------------------|--------------------------------------------------------------------------------|
-| **CurrentLayout** | This property allows getting or setting the current layout of the main window. |
-| **Layouts**       | Returns a list of all defined layouts.                                         |
-| **LockGui ()**    | Disables all menus and toolbar buttons.                                        |
-| **UnlockGui ()**  | After calling LockGui, enables again all menus and toolbar buttons.            |
+Member | Description
+-----|------------
+**CurrentLayout** | This property allows getting or setting the current layout of the main window.
+**Layouts**       | Returns a list of all defined layouts.
+**LockGui ()**    | Disables all menus and toolbar buttons.
+**UnlockGui ()**  | After calling LockGui, enables again all menus and toolbar buttons.
 
 ### Accessing the Project Model
 
 The `MonoDevelop.Ide.Gui.IdeApp.Workspace` object provides many methods, properties and events for working with the current loaded solution (or solutions, since MonoDevelop allows opening several solutions at once). Here are some of the most important members:
 
-|---------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **ActiveConfiguration**                                                                     | The configuration currently selected by the user.                                                                                                                |
-| **IsOpen**                                                                                  | Returns true if there is any solution open in the IDE.                                                                                                           |
-| **Items**                                                                                   | A list of all top level solutions or workspaces opened in the IDE.                                                                                               |
-| **GetAllItems\<T\> (), GetAllProjects (), GetAllSolutionItems\<T\> (), GetAllSolutions ()** | Those methods can be used to get a list of workspaces, solutions or solution items loaded in the IDE. It looks recursively through all workspaces and solutions. |
-| **OpenWorkspaceItem ()**                                                                    | Loads a workspace or solution.                                                                                                                                   |
+Member | Description
+-----|------------
+**ActiveConfiguration** | The configuration currently selected by the user.
+**IsOpen** | Returns true if there is any solution open in the IDE.
+**Items** | A list of all top level solutions or workspaces opened in the IDE.
+**GetAllItems\<T\> (), GetAllProjects (), GetAllSolutionItems\<T\> (), GetAllSolutions ()** | Those methods can be used to get a list of workspaces, solutions or solution items loaded in the IDE. It looks recursively through all workspaces and solutions.
+**OpenWorkspaceItem ()** | Loads a workspace or solution.
 
 ### Project Operations: Loading, Saving, Building, Displaying Options
 
@@ -449,8 +464,8 @@ If you need to perform a long operation in the background, the IDE offers sever
 There are also other classes which can be used to show progress in a dialog:
 
 |-----------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui.ProgressMonitoring*</span> **MessageDialogProgressMonitor**   | Shows the progress in a dialog which has a progress bar and an optional expandable output view. |
-| <span style="font-size: smaller;">*MonoDevelop.Core.Gui.ProgressMonitoring*</span> **MultiTaskDialogProgressMonitor** | Shows the progress in a dialog which has a list of progress bars, one for each top-level task.  |
+<sub>MonoDevelop.Core.Gui.ProgressMonitoring</sub><br>**MessageDialogProgressMonitor**   | Shows the progress in a dialog which has a progress bar and an optional expandable output view. |
+<sub>MonoDevelop.Core.Gui.ProgressMonitoring</sub><br>**MultiTaskDialogProgressMonitor** | Shows the progress in a dialog which has a list of progress bars, one for each top-level task.  |
 
 ### IDE Preferences
 
