@@ -123,49 +123,20 @@ There are also several methods in the API which execute asynchronously. Those me
 
 The `MonoDevelop.Core.ProgressMonitoring` and `MonoDevelop.Core.Gui.ProgressMonitoring` namespaces provide several useful classes for implementing progress monitors and for combining them.
 
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td align="left"><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>NullProgressMonitor</strong></td>
-<td align="left"><p>This is the most basic implementation of a progress monitor. It doesn't report progress anywere, although it is fully functional. For example, you can get an IAsyncOperation object from the AsyncOperation property you can use to cancel the operation.</p>
-<p>This class can be also used as a base class for more complex progress monitors.</p></td>
-</tr>
-<tr class="even">
-<td align="left"><p><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>SimpleProgressMonitor</strong></p></td>
-<td align="left">A simple progress monitor which keeps track of progress in a ProgressTracker object, acessible through a protected property. It is useful as a base class for implementing progress monitors.</td>
-</tr>
-<tr class="odd">
-<td align="left"><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>ConsoleProgressMonitor</strong></td>
-<td align="left">A progress monitor which logs output to the standard output.</td>
-</tr>
-<tr class="even">
-<td align="left"><p><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>SynchronizedProgressMonitor</strong></p></td>
-<td align="left">A progress monitor that wraps another progress monitor and makes it thread safe.</td>
-</tr>
-<tr class="odd">
-<td align="left"><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>AggregatedProgressMonitor</strong></td>
-<td align="left">This class can be used to aggregate several progress monitor in a single one. For example, you can use it to show the progress in several monitors at the same time, such as a log window and the status bar. You would create an AggregatedProgressMonitor instance, and then you would register the other monitors on it. Then you would provide the aggregated monitor to the method running the operation.</td>
-</tr>
-<tr class="even">
-<td align="left"><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>AsyncOperation</strong></td>
-<td align="left">An implementation of IAsyncOperation. You can use it when implementing your own progress monitor.</td>
-</tr>
-<tr class="odd">
-<td align="left"><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>LogTextWriter</strong></td>
-<td align="left">This TextWriter subclass allow chaining several text writers. All text written to the writter will be replicated to all chained writters.</td>
-</tr>
-<tr class="even">
-<td align="left"><span style="font-size: smaller;"><em>MonoDevelop.Core.ProgressMonitoring</em></span><br /> <strong>AggregatedOperationMonitor</strong></td>
-<td align="left"><p>This class can be used to synchronize asynchronous operations. For example, when implementing a method which takes an IProgressMonitor as parameter and which needs to internally execute an asynchronous operation and wait for it to complete. You would do something like this:</p>
+Type | Description
+-----|------------
+
+*MonoDevelop.Core.ProgressMonitoring*.**NullProgressMonitor | This is the most basic implementation of a progress monitor. It doesn't report progress anywere, although it is fully functional. For example, you can get an IAsyncOperation object from the AsyncOperation property you can use to cancel the operation.
+This class can be also used as a base class for more complex progress monitors.
+*MonoDevelop.Core.ProgressMonitoring*.**SimpleProgressMonitor** | A simple progress monitor which keeps track of progress in a ProgressTracker object, acessible through a protected property. It is useful as a base class for implementing progress monitors.
+*MonoDevelop.Core.ProgressMonitoring*.**ConsoleProgressMonitor** | A progress monitor which logs output to the standard output.
+*MonoDevelop.Core.ProgressMonitoring*.**SynchronizedProgressMonitor** | A progress monitor that wraps another progress monitor and makes it thread safe.
+*MonoDevelop.Core.ProgressMonitoring*.**AggregatedProgressMonitor** | This class can be used to aggregate several progress monitor in a single one. For example, you can use it to show the progress in several monitors at the same time, such as a log window and the status bar. You would create an AggregatedProgressMonitor instance, and then you would register the other monitors on it. Then you would provide the aggregated monitor to the method running the operation.
+*MonoDevelop.Core.ProgressMonitoring*.**AsyncOperation | An implementation of IAsyncOperation. You can use it when implementing your own progress monitor.
+*MonoDevelop.Core.ProgressMonitoring*.**LogTextWriter** | This TextWriter subclass allow chaining several text writers. All text written to the writter will be replicated to all chained writters.
+*MonoDevelop.Core.ProgressMonitoring*.**AggregatedOperationMonitor** | This class can be used to synchronize asynchronous operations. For example, when implementing a method which takes an IProgressMonitor as parameter and which needs to internally execute an asynchronous operation and wait for it to complete. You would do something like this:</p>
 <p><code>public void DoLongLastingOperation (IProgressMonitor monitor) {     // ...     AggregatedOperationMonitor om = new AggregatedOperationMonitor (monitor);     IAsyncOperation aop = StartSomeAsyncOperation ();     om.AddOperation (aop);     om.WaitForCompleted ();     om.Dispose ();     // .... }</code></p>
 <p>In this example, DoLongLastingOperation needs to internally execute an async operation. The AggregatedOperationMonitor object wraps the progress monitor of the method, and will propagate cancel requests to the child async operations.</p></td>
-</tr>
-</tbody>
-</table>
 
 ### General Purpose Data Serializer
 
