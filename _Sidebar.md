@@ -13,6 +13,8 @@
 
 **MonoDevelop API**
 
+  * [[API Overview]]
+
 **MonoDevelop Design and Architecure**
   * [[The Project Model]]
   * [[Error and Exception Handling]]
