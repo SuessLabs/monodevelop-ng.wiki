@@ -19,3 +19,6 @@
   * [[The Project Model]]
   * [[Error and Exception Handling]]
   * [[The Command System]]
+
+**MonoDevelop Coding Guides**
+  * [[UI code - Reference counting and you]]
