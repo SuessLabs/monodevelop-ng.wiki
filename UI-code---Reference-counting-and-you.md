@@ -239,11 +239,12 @@ class MyButton : NSButton
     public MyButton (MyView widget)
     {
         this.widget = widget;
-        Action = new Selector("onClicked");
+        Action = new Selector("onClicked:");
+        Target = this;
     }
 
-    [Export("onClicked")]
-    public void OnClicked()
+    [Export("onClicked:")]
+    public void OnClicked(NSObject target)
     {
         widget.NotifyClicked();
     }
@@ -272,6 +273,7 @@ class MyButton : NSButton
     {
         widgetRef = new WeakReference (widget);
         Action = new Selector("onClicked:");
+        Target = this;
     }
 
     [Export("onClicked:")]
@@ -294,6 +296,8 @@ class MyView : NSView
         AddSubView (new Button(this));
     }
 
+    [Export("onClicked:")]
+    public void OnClicked(NSObject target) => NotifyClicked();
     public void NotifyClicked() {}
 }
 
@@ -303,12 +307,6 @@ class MyButton : NSButton
     {
         Action = new Selector("onClicked:");
         Target = widget; // this has ArgumentSemantic.Weak, so will not increase the refcount
-    }
-
-    [Export("onClicked:")]
-    public void OnClicked(NSObject target)
-    {
-        ((MyView)target).NotifyClicked();
     }
 }
 ```
