@@ -225,7 +225,7 @@ class MyView : NSView
 {
     public MyView()
     {
-        AddSubView (new Button(this));
+        AddSubView (new MyButton(this));
     }
 
     public void NotifyClicked() {}
@@ -258,7 +258,7 @@ class MyView : NSView
 {
     public MyView()
     {
-        AddSubView (new Button(this));
+        AddSubView (new MyButton(this));
     }
 
     public void NotifyClicked() {}
@@ -293,7 +293,7 @@ class MyView : NSView
 {
     public MyView()
     {
-        AddSubView (new Button(this));
+        AddSubView (new MyButton(this));
     }
 
     [Export("onClicked:")]
@@ -310,6 +310,27 @@ class MyButton : NSButton
     }
 }
 ```
+
+### Solution 3: We don't necessarily need a subclass
+```
+// MyView has a ref to MyButton in native.
+class MyView : NSView
+{
+    public MyView()
+    {
+        var button = new NSButton {
+            Target = this,
+            Action = new Selector("onClicked:"),
+        }
+        AddSubView (button);
+    }
+
+    [Export("onClicked:")]
+    public void OnClicked(NSObject target) => NotifyClicked();
+    public void NotifyClicked() {}
+}
+```
+
 
 ## Problem: Event handlers
 
