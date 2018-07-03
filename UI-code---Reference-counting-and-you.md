@@ -312,7 +312,8 @@ class MyButton : NSButton
 ```
 
 ## Solution 3: We don't necessarily need a subclass
-```
+
+```csharp
 // MyView has a ref to MyButton in native.
 class MyView : NSView
 {
