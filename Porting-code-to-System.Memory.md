@@ -49,6 +49,29 @@ a = span.ToString(); // just one string allocation
 // a = "case"
 ```
 
+## IndexOfAny(char[], i)
+
+```
+char[] chars = new[] { 'a', 'b' };
+int start = 1;
+int i = "abc".IndexOfAny (chars, start);
+if (i == -1)
+    Console.WriteLine("Not found");
+// i = 1;
+```
+
+This is tricker with Span APIs, the correct form is:
+
+```
+char[] chars = new[] { 'a', 'b' };
+int start = 1;
+int i = "abc".AsSpan(start).IndexOfAny(chars);
+if (i == -1)
+    Console.WriteLine("Not found");
+i += start;
+// i = 1
+```
+
 # Candidates for Spanification
 
 MSBuildProjectService.ToMSBuildPath
