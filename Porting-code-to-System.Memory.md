@@ -12,7 +12,7 @@ To get a `string` from a `ReadOnlySpan<char>`, use `ToString()`.
 
 We currently do not have stackalloc span support until we use C# 7.3, so use `"mystring".AsSpan()` where you need a local span.
 
-Do not use span1 == span2, unless you know what you want is referential equality!
+Do not use span1 == span2, unless you know what you want is referential equality! Use `Span.Equals` or `Span.SequenceEquals`
 
 | String API            | ReadOnlySpan API                |
 |-----------------------|---------------------------------|
@@ -23,7 +23,7 @@ Do not use span1 == span2, unless you know what you want is referential equality
 | Equals                | Equals                          |
 | IndexOfAny(char[], i) | Slice(i).IndexOfAny(char[]) + i |
 
-Note: any StringComparison other than Ordinal/OrdinalIgnoreCase will convert to a string internally, so you won't get any benefit for equality there.
+Note: any `StringComparison` other than `Ordinal` and `OrdinalIgnoreCase` will convert to a string internally, so you won't get any benefit for equality there.
 
 # Common patterns
 
