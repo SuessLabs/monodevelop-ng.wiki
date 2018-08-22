@@ -14,14 +14,14 @@ We currently do not have stackalloc span support until we use C# 7.3, so use `"m
 
 Do not use span1 == span2, unless you know what you want is referential equality!
 
-| String API            | ReadOnlySpan API            |
-|-----------------------|-----------------------------|
-| ==                    | SequenceEquals              |
-| Substring             | Slice                       |
-| Trim*                 | Trim*                       |
-| Starts/EndsWith       | Starts/EndsWith             |
-| Equals                | Equals                      |
-| IndexOfAny(char[], i) | Slice(i).IndexOfAny(char[]) |
+| String API            | ReadOnlySpan API                |
+|-----------------------|---------------------------------|
+| ==                    | SequenceEquals                  |
+| Substring             | Slice                           |
+| Trim*                 | Trim*                           |
+| Starts/EndsWith       | Starts/EndsWith                 |
+| Equals                | Equals                          |
+| IndexOfAny(char[], i) | Slice(i).IndexOfAny(char[]) + i |
 
 Note: any StringComparison other than Ordinal/OrdinalIgnoreCase will convert to a string internally, so you won't get any benefit for equality there.
 
