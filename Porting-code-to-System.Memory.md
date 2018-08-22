@@ -75,3 +75,9 @@ i += start;
 # Candidates for Spanification
 
 MSBuildProjectService.ToMSBuildPath
+
+# Good reads
+
+* https://msdn.microsoft.com/en-us/magazine/mt814808.aspx
+* https://blogs.msdn.microsoft.com/mazhou/2018/03/25/c-7-series-part-10-spant-and-universal-memory-management/
+* http://adamsitnik.com/Span/
