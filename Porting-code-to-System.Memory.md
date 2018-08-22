@@ -28,6 +28,19 @@ Note: any StringComparison other than Ordinal/OrdinalIgnoreCase will convert to 
 
 Normally, a string substring then a trim would allocate two strings.
 
+By using Span APIs, you can prevent one intermediate string allocation:
+
+```
+string a = "testcase ";
+a = a.Substring(0, "test".Length).Trim(); // one allocation for Substring, one for Trim
+// a = "case"
 ```
 
+Would be with Span APIs:
+```
+string a = "testcase ";
+var span = a.AsSpan();
+span = span.Slice(0, "test".Length).Trim();
+a = span.ToString(); // just one string allocation
+// a = "case"
 ```
