@@ -47,3 +47,7 @@ span = span.Slice(0, "test".Length).Trim();
 a = span.ToString(); // just one string allocation
 // a = "case"
 ```
+
+# Candidates for Spanification
+
+MSBuildProjectService.ToMSBuildPath
