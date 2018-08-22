@@ -22,4 +22,4 @@
 
 **MonoDevelop Coding Guides**
   * [[UI code - Reference counting and you]]
-  * [[Porting-code-to-System.Memory]]
+  * [[Porting code to System.Memory]]
