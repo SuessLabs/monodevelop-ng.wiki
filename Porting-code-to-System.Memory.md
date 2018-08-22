@@ -12,6 +12,8 @@ To get a `string` from a `ReadOnlySpan<char>`, use `ToString()`.
 
 We currently do not have stackalloc span support until we use C# 7.3, so use `"mystring".AsSpan()` where you need a local span.
 
+Do not use span1 == span2, unless you know what you want is referential equality!
+
 | String API      | ReadOnlySpan API |
 |-----------------|------------------|
 | ==              | SequenceEquals   |
@@ -24,7 +26,7 @@ Note: any StringComparison other than Ordinal/OrdinalIgnoreCase will convert to 
 
 # Common patterns
 
-## Substring+Trim
+## Slice manipulation - i.e. Substring+Trim
 
 Normally, a string substring then a trim would allocate two strings.
 
@@ -41,6 +43,7 @@ Would be with Span APIs:
 string a = "testcase ";
 var span = a.AsSpan();
 span = span.Slice(0, "test".Length).Trim();
+// The above also be contracted to span.AsSpan(0, "test".Length).Trim()
 a = span.ToString(); // just one string allocation
 // a = "case"
 ```
