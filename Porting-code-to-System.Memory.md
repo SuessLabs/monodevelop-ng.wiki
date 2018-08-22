@@ -33,14 +33,15 @@ Normally, a string substring then a trim would allocate two strings.
 
 By using Span APIs, you can prevent one intermediate string allocation:
 
-```
+```csharp
 string a = "testcase ";
 a = a.Substring(0, "test".Length).Trim(); // one allocation for Substring, one for Trim
 // a = "case"
 ```
 
 Would be with Span APIs:
-```
+
+```csharp
 string a = "testcase ";
 var span = a.AsSpan();
 span = span.Slice(0, "test".Length).Trim();
@@ -51,7 +52,7 @@ a = span.ToString(); // just one string allocation
 
 ## IndexOfAny(char[], i)
 
-```
+```csharp
 char[] chars = new[] { 'a', 'b' };
 int start = 1;
 int i = "abc".IndexOfAny (chars, start);
@@ -62,7 +63,7 @@ if (i == -1)
 
 This is tricker with Span APIs, the correct form is:
 
-```
+```csharp
 char[] chars = new[] { 'a', 'b' };
 int start = 1;
 int i = "abc".AsSpan(start).IndexOfAny(chars);
