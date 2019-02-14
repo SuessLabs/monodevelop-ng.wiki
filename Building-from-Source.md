@@ -51,7 +51,7 @@ to run it without installing it. It is a good idea to keep separate copies for u
 
 ### Building from Tarballs
 
-MonoDevelop is split in several tarballs: one for the main application, and one for each optional add-in. You can get the tarballs from the [Download](https://www.monodevelop.com/download/) page.
+MonoDevelop is split in several tarballs: one for the main application, and one for each optional add-in. You can get the tarballs from the [Download](https://download.mono-project.com/sources/monodevelop/) page.
 
 First of all you have to configure and install the main tarball:
 
