@@ -5,6 +5,9 @@ https://aka.ms/vs/mac/editor/learn-more
 
 This guide is aimed at Visual Studio for Mac extenders and addin authors, and will collect information and tips on how to take advantage of the New Editor and its API.
 
+General VS for Mac extensibility guidance is available here:
+https://docs.microsoft.com/en-us/visualstudio/mac/extending-visual-studio-mac
+
 # Editor Overview
 
 https://docs.microsoft.com/en-us/visualstudio/extensibility/inside-the-editor?view=vs-2017
