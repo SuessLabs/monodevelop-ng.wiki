@@ -8,6 +8,12 @@ This guide is aimed at Visual Studio for Mac extenders and addin authors, and wi
 General VS for Mac extensibility guidance is available here:
 https://docs.microsoft.com/en-us/visualstudio/mac/extending-visual-studio-mac
 
+# Caveats
+
+In 8.0, the new editor is disabled by default, and only supports C# files. It will become the default editor in future releases, and gradually completely replace any need for the legacy editor.
+
+The legacy editor implements some of the Visual Studio Editor APIs described below.
+
 # Editor Overview
 
 https://docs.microsoft.com/en-us/visualstudio/extensibility/inside-the-editor?view=vs-2017
