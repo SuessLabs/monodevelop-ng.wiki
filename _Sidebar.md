@@ -11,6 +11,8 @@
 
 **Writing Add-ins**
 
+  * [New Editor API Guide](https://github.com/mono/monodevelop/wiki/New-Editor-API-Guide)
+
 **MonoDevelop API**
 
   * [[API Overview]]
