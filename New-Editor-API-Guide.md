@@ -9,3 +9,7 @@ This guide is aimed at Visual Studio for Mac extenders and addin authors, and wi
 
 https://docs.microsoft.com/en-us/visualstudio/extensibility/inside-the-editor?view=vs-2017
 
+The primary concepts that you need to be familiar with is an `ITextBuffer` and `ITextView`. An `ITextBuffer` is an in-memory representation of text that can be changed over time. At any given point in time the `CurrentSnapshot` property on `ITextBuffer` returns an immutable representation of the current contents of the buffer, an instance of `ITextSnapshot`. When an edit is made on the buffer, the CurrentSnapshot property is updated to the latest version. Analyzers can inspect the text snapshot on any thread and its contents is guaranteed to never change.
+
+An `ITextView` is the UI representation of how `ITextBuffer` is rendered on screen in the editor control. It has a reference to its text buffer, as well as `Caret`, `Selection` and other UI related concepts.
+
