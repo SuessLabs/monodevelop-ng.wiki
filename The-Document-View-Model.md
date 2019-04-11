@@ -36,23 +36,32 @@ Keeps track of the loaded models.
 
 ## Document models
 
-A model is the data being shown in a view. `DocumentModel` is the base class for models that can be edited in a view. `FileModel` is a base class for file-based models. `TextFileModel` is the base class for models stored in text files. `TextBufferFileModel` is a model that stores data in a TextBuffer. `DocumentModelRegistry` is a service that can be used to share and get shared models.
+A model is the data being shown in a view. The isolation of models from controllers and views has two main goals:
+
+ * Make it easier to share status between views. In the case, for example, of an XAML file being shown
+   in a text editor and on a preview view there can be a single XAML file model that is shared between
+   the views.
+ * Make it possible to share status between documents. At some point we may want to allow editing a
+   file in several documents at once. For example, a document showing a source view and another
+   document showing a visual design view.
+
+Models have their own lifecycle, independent from the document lifecycle. There is API to load, modify and save models, with independence of the API for handling documents. Documents and controllers can make use of models, and other services of the IDE can use them as well.
+
+The use of a model by a document is optional. For example, the Assembly Browser doesn’t need to provide a model, since it doesn’t need to share state.
+
+Models are implemented by subclasses of the `DocumentModel` class
 
 ## Document controllers
 
-The new DocumentController and related classes replace ViewContent and BaseView content. A document controller is a class that implements the logic for loading, displaying and interacting with the contents of a document. The FileDocumentController class is a controller base class specialized in showing the content of files.
+Controllers are in charge of loading model data into a view (or into other controllers), saving the data and implementing commands. The role of a controller is very similar to that of the old ViewContent class. 
+
+An important difference is the introduction of the DocumentModel class. Some functionality previously implemented by ViewContent can now be implemented in the model. However, the use of models is optional, so all logic could be in the controller.
 
 DocumentController supports extensions using the DocumentControllerExtension class. Extensions can hook into controller operations and provide custom UI.
 
 ## Document views
 
 Document controllers can provide views using the DocumentView class and derived classes. Unlike the old ViewContent class, which created a Control, the DocumentController class creates a DocumentView. A DocumentView is a component of the shell that can show the content provided by a document controller. The DocumentViewContent subclass can show a Control, and the DocumentViewContainer can show a set of views using tabs or splits.
-
-SdiWorkspaceWindow has changed to support the new DocumentView model. However, all the interaction between DocumentView and the shell implementation is now done through interfaces so that porting to a native toolkit will be easier in the future, and also makes the code easier to unit test.
-
-There are several GtkShellDocumentView* classes that implement the functionality of DocumentView and related classes.
-
-All old ViewContent implementations have been migrated to use DocumentModel and DocumentView.
 
 ## Shell documents
 
