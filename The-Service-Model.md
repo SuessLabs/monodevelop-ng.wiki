@@ -20,9 +20,23 @@ var fontService = await Runtime.GetService<FontService> ();
 ...
 ```
 
-The ´GetService()` method can be used to get a service. Services are created on demand, so if the service has not been requested before, it will be created and initialized at this time.
+The `GetService()` method can be used to get a service. Services are created on demand, so if the service has not been requested before, it will be created and initialized at this time.
 
-## The IdeServices class
+## Getting Services
+
+There are several ways of getting a reference to a service:
+
+### The ServiceProvider class
+
+The `ServiceProvider` class provides several methods for getting a service:
+
+* `Task<T> GetService<T> ()`: this async method can be used to get a service. Services are created on demand, so if the service has not been requested before, it will be created and initialized at this time.
+
+* `T PeekService<T> ()`: it returns the service of the specified type, but only if the service has been initialized. It returns `null` otherwise.
+
+* `IDisposable WhenServiceInitialized<T> (Action<T> action)`: Executes the given action when (and if) the service is initialized. This method is useful when the dependency on a service is optional, and no action has to be taken until that service is initialized.
+
+### The IdeServices class
 
 Getting a service is an asynchronous operation (since it may involve initialization). This may not always be convenient, since services also need to be used from methods that are not asynchronous. To make it easier to use services, MonoDevelop.Ide defines the class `IdeServices`, which has references to all services that are initialized at startup. Referencing services from `IdeServices` is safe once the Ide has completed the initialization (that is when the IdeApp.Initialized event is raised and IdeApp.IsInitialized is set to true).
 
