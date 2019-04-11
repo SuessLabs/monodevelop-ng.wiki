@@ -21,6 +21,8 @@
   * [[The Project Model]]
   * [[Error and Exception Handling]]
   * [[The Command System]]
+  * [[The Service Model]]
+  * [[The Document/View Model]]
 
 **MonoDevelop Coding Guides**
   * [[UI code - Reference counting and you]]
