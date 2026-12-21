@@ -1,17 +1,17 @@
-**[Home](https://github.com/mono/monodevelop/wiki)**
+**[Home](https://github.com/SuessLabs/monodevelop-ng/wiki)**
 
-**[Contribute](https://github.com/mono/monodevelop/wiki/Contribute)**
+**[Contribute](https://github.com/SuessLabs/monodevelop-ng/wiki/Contribute)**
 
-  * [Reporting Bugs](https://github.com/mono/monodevelop/wiki/Reporting-Bugs)
+  * [Reporting Bugs](https://github.com/SuessLabs/monodevelop-ng/wiki/Reporting-Bugs)
 
 **Bulding and Running**
-  * [Getting Started](https://github.com/mono/monodevelop/wiki/Getting-Started)
-  * [Environment Variables](https://github.com/mono/monodevelop/wiki/Environment-Variables)
-  * [Building from Source](https://github.com/mono/monodevelop/wiki/Building-from-Source)
+  * [Getting Started](https://github.com/SuessLabs/monodevelop-ng/wiki/Getting-Started)
+  * [Environment Variables](https://github.com/SuessLabs/monodevelop-ng/wiki/Environment-Variables)
+  * [Building from Source](https://github.com/SuessLabs/monodevelop-ng/wiki/Building-from-Source)
 
 **Writing Add-ins**
 
-  * [New Editor API Guide](https://github.com/mono/monodevelop/wiki/New-Editor-API-Guide)
+  * [New Editor API Guide](https://github.com/SuessLabs/monodevelop-ng/wiki/New-Editor-API-Guide)
 
 **MonoDevelop API**
 
